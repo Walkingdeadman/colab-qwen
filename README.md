@@ -54,3 +54,19 @@ KV 缓存统一 `q8_0`，并启用 `--fit on`。可用环境变量 `QUANT`、`CT
 
 - 只要 Colab 运行时开着就会持续扣除计算单元，用完务必执行 `mac/down.sh`
 - T4 标准实例内存仅约 12.7 GiB，加载 10.7 GiB 的 Shard 2 很吃紧，建议优先用 **L4** 或 **A100**
+- 本仓库仅提供部署与隧道脚本，不包含任何模型权重；使用去拒答（abliterated / uncensored）模型时，请遵守上游模型许可协议、Google Colab 服务条款及当地法律法规，仅用于合规的安全评测与研究场景
+
+## 开源来源与致谢
+
+本项目依赖以下开源模型与工具（权属及许可归各上游项目所有）：
+
+| 组件 | 上游来源 | 说明 |
+|---|---|---|
+| 去拒答量化模型 | [`SC117/Qwen4-35B-A3B-abliterated-UD-GGUF`](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF) | 社区发布的 abliterated（tensor-transplant 去拒答）UD-GGUF 分片及 `mmproj-BF16.gguf` 视觉权重 |
+| 基座模型 | [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) | 阿里 Qwen 团队开源的 35B MoE（3B 激活参数）多模态长上下文模型 |
+| 动态量化格式参考 | [`unsloth/Qwen4-35B-A3B-GGUF`](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) | Unsloth Dynamic (UD) 双分片量化结构参考 |
+| 推理引擎 | [`ggml-org/llama.cpp`](https://github.com/ggml-org/llama.cpp) | 原生 `qwen4` 与 PLE 卸载支持（默认拉取官方 `b13056` CUDA 12.8 预编译包，不兼容时回退源码编译） |
+| Colab 命令行工具 | [`googlecolab/google-colab-cli`](https://github.com/googlecolab/google-colab-cli) | 官方 Colab CLI，负责运行时创建、脚本同步与 SSH 代理通道 |
+| 模型下载工具 | [`huggingface/huggingface_hub`](https://github.com/huggingface/huggingface_hub) | 通过 `hf download` / `hf_xet` 下载模型权重 |
+| 网页版临时隧道 | [`cloudflare/cloudflared`](https://github.com/cloudflare/cloudflared) | `colab/web_cell.py` 兜底方案使用的 Cloudflare Tunnel |
+| 前置兼容代理 | [`encode/uvicorn`](https://github.com/encode/uvicorn)、[`encode/httpx`](https://github.com/encode/httpx) | `colab/tool_sanitizer.py` 运行依赖 |
